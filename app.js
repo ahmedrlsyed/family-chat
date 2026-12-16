@@ -29,12 +29,19 @@
   function err(msg) { $("#join-err").textContent = msg || ""; }
   function msgOf(e) {
     var m = (e && (e.message || e.error_description || e.details)) || "";
-    if (m.indexOf("invalid_code") >= 0) return "الكود غلط أو مستخدم قبل كده";
+    if (m.indexOf("invalid_code") >= 0) return "الكود مش مظبوط أو اتستخدم قبل كده. راجع الحروف والأرقام وجرب تاني.";
     if (m.indexOf("invalid_name") >= 0) return "اكتب اسم صحيح";
     if (m.indexOf("removed") >= 0) return "تم إيقاف حسابك في الشات";
     if (m.indexOf("not_admin") >= 0) return "الحاجة دي للمسؤول بس";
     if (m.indexOf("Anonymous sign-ins are disabled") >= 0) return "الشات مش مظبوط، كلم أحمد";
     return "حصلت مشكلة، جرب تاني";
+  }
+
+  function normCode(v) {
+    var s = (v || "").toString().toUpperCase();
+    s = s.replace(/[\u0660-\u0669]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 1632 + 48); });
+    s = s.replace(/[\u06F0-\u06F9]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 1776 + 48); });
+    return s.replace(/[^A-Z0-9]/g, "");
   }
 
   // ---------- boot ----------
@@ -56,7 +63,7 @@
   }
 
   async function join() {
-    var code = $("#in-code").value.trim().toUpperCase();
+    var code = normCode($("#in-code").value);
     var name = $("#in-name").value.trim();
     if (!code || !name) { err("اكتب الكود والاسم"); return; }
     var btn = $("#btn-join");
@@ -72,6 +79,7 @@
       if (!(await loadMe())) throw new Error("no member");
       await openList();
     } catch (e) {
+      if (window.console && console.error) console.error("join failed:", e);
       err(msgOf(e));
     } finally {
       btn.disabled = false;
