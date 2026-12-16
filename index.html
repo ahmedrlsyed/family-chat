@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>شات العيلة</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+</head>
+<body>
+
+<section id="screen-join" class="screen center">
+  <div class="join-card">
+    <div class="logo">🏠</div>
+    <h1>شات العيلة</h1>
+    <p class="sub">اكتب الكود اللي جالك، واسمك، وخلاص</p>
+    <input id="in-code" class="field code" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="الكود" dir="ltr">
+    <input id="in-name" class="field" maxlength="40" autocomplete="off" placeholder="اسمك">
+    <button id="btn-join" class="primary">دخول</button>
+    <p id="join-err" class="err"></p>
+  </div>
+</section>
+
+<section id="screen-list" class="screen hidden">
+  <header class="topbar">
+    <div class="titles"><h2>العيلة</h2><span id="me-name" class="me"></span></div>
+    <button id="btn-logout" class="ghost" title="خروج">خروج</button>
+  </header>
+  <div class="scroll">
+    <p class="hint">اختار مين تحب تكلمه</p>
+    <ul id="members-list" class="members"></ul>
+    <button id="btn-invite" class="primary soft hidden">+ كود لحد جديد</button>
+    <p id="invite-out" class="invite hidden"></p>
+  </div>
+</section>
+
+<section id="screen-chat" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back" class="ghost" title="رجوع">‹</button>
+    <div class="titles"><h2 id="chat-name"></h2></div>
+    <button id="btn-remove" class="ghost danger hidden" title="حذف من الشات">حذف</button>
+  </header>
+  <div id="messages" class="messages"></div>
+  <form id="composer" class="composer" autocomplete="off">
+    <label class="photo" for="file" title="صورة">📷</label>
+    <input type="file" id="file" accept="image/*" hidden>
+    <input id="in-msg" class="field msg" placeholder="اكتب رسالة…" maxlength="4000">
+    <button id="btn-send" class="send" type="submit" title="إرسال">➤</button>
+  </form>
+  <div id="uploading" class="uploading hidden">بتبعت الصورة…</div>
+</section>
+
+<script src="config.js"></script>
+<script src="vendor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
